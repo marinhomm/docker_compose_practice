@@ -1,0 +1,19 @@
+services:
+  api:
+    build: ./api
+    image: docker_compose_practice_api
+    container_name: docker_compose_practice_api
+    volumes:
+      - ./api:/var/www/html/docker_compose_practice/api
+    ports:
+      - 5000:8000
+  app:
+    build: ./app
+    image: docker_compose_practice_app
+    container_name: docker_compose_practice_app
+    volumes:
+      - ./app:/var/www/html/docker_compose_practice/app
+    ports:
+      - 5173:5173
+    tty: true
+    stdin_open: true
